@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2000 (2003) | Made to be revved</title>
+<meta name="description" content="The 2003 Honda S2000: a 2.0-litre, 9,000-rpm roadster with 240 horsepower, a six-speed and a Torsen limited-slip differential. A frontend practice site.">
+<meta name="theme-color" content="#DDE1E2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
+<style>
+  :root {
+    --silver: #DDE1E2;
+    --paper: #F4F6F6;
+    --ink: #13171A;
+    --body: #2C383E;
+    --muted: #4A575E;
+    --red: #B51118;
+    --red-deep: #960D13;
+    --blue: #1F5B85;
+    --amber: #F0B100;
+    --panel: #12171B;
+    --panel-text: #DDE1E2;
+    --panel-muted: #9FB0B8;
+    --line: rgba(19, 23, 26, .16);
+    --line-strong: rgba(19, 23, 26, .34);
+    --pad: clamp(20px, 5vw, 44px);
+    --font: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+  @media (pointer: fine) {
+    html { overscroll-behavior: none; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--silver);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: rgba(181, 17, 24, .18);
+    padding-left: max(var(--pad), env(safe-area-inset-left));
+    padding-right: max(var(--pad), env(safe-area-inset-right));
+  }
+
+  ::selection { background: var(--red); color: #fff; }
+
+  :focus-visible {
+    outline: 3px solid var(--focus, var(--red));
+    outline-offset: 3px;
+  }
+
+  h1, h2, h3, p, figure, dl, dd, dt, ul { margin: 0; }
+
+  h1 {
+    font-weight: 900;
+    font-stretch: 125%;
+    font-style: italic;
+    text-transform: uppercase;
+    font-size: clamp(2.35rem, 9vw, 6.3rem);
+    line-height: .88;
+    letter-spacing: -.012em;
+    text-wrap: balance;
+  }
+  h2 {
+    font-weight: 800;
+    font-stretch: 120%;
+    text-transform: uppercase;
+    font-size: clamp(1.9rem, 4.2vw, 3.2rem);
+    line-height: .95;
+    letter-spacing: -.006em;
+    text-wrap: balance;
+  }
+  h3 { font-size: 1.02rem; font-weight: 700; line-height: 1.3; }
+  p { text-wrap: pretty; }
+
+  .wrap { max-width: 1120px; margin-inline: auto; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  a { color: inherit; }
+
+  .skip {
+    position: absolute;
+    left: 16px;
+    top: 12px;
+    transform: translateY(-180%);
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    z-index: 20;
+  }
+  .skip:focus { transform: none; }
+  main:focus { outline: none; }
+
+  /* Header */
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 28px;
+    flex-wrap: wrap;
+    padding-block: clamp(18px, 3vh, 28px) 14px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .brand-s {
+    font-weight: 900;
+    font-stretch: 125%;
+    font-style: italic;
+    font-size: 1.65rem;
+    line-height: 1;
+    letter-spacing: .005em;
+  }
+  .brand:hover .brand-s { color: var(--red); }
+  .brand-year {
+    font-weight: 700;
+    font-size: .78rem;
+    letter-spacing: .06em;
+    color: #fff;
+    background: var(--red);
+    padding: 5px 8px;
+    border-radius: 6px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(14px, 2.4vw, 26px);
+  }
+  .site-header nav a {
+    font-size: .95rem;
+    font-weight: 600;
+    text-decoration: none;
+    padding-block: 6px;
+    border-bottom: 2px solid transparent;
+    transition: color .16s ease, border-color .16s ease;
+  }
+  .site-header nav a:hover {
+    color: var(--red);
+    border-bottom-color: var(--red);
+  }
+
+  /* Hero */
+  .hero { padding-block: clamp(14px, 3vh, 36px) clamp(50px, 8vh, 88px); scroll-margin-top: 16px; }
+  .hero-head { margin-bottom: clamp(24px, 4.5vh, 46px); }
+  .hero-head h1 { margin-bottom: clamp(18px, 3vh, 30px); }
+  .hero-side {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: clamp(18px, 4vw, 56px);
+    align-items: start;
+  }
+  .hero-side .lede {
+    font-size: clamp(1.03rem, 1.4vw, 1.17rem);
+    line-height: 1.55;
+    color: var(--body);
+  }
+  .hero-side .hero-note {
+    color: var(--muted);
+    font-size: .94rem;
+    line-height: 1.55;
+  }
+
+  /* Instrument cluster */
+  .cluster {
+    background: var(--panel);
+    color: var(--panel-text);
+    border-radius: 24px;
+    padding: clamp(20px, 3.6vw, 42px);
+    display: grid;
+    gap: clamp(14px, 2.2vw, 24px);
+    --focus: var(--amber);
+  }
+  .cluster-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+  .cluster-label { font-size: .84rem; font-weight: 600; color: var(--panel-muted); }
+  .lamps { display: flex; gap: 8px; }
+  .lamp {
+    font-size: .78rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(221, 225, 226, .3);
+    color: rgba(221, 225, 226, .45);
+    line-height: 1.2;
+    transition: background-color .07s linear, color .07s linear, border-color .07s linear;
+  }
+  .lamp.on.vtec { background: var(--amber); border-color: var(--amber); color: var(--panel); }
+  .lamp.on.cut { background: #D0111B; border-color: #D0111B; color: #fff; }
+
+  .tach { display: flex; gap: 3px; height: clamp(30px, 5.4vw, 46px); }
+  .tach span {
+    flex: 1 1 0;
+    min-width: 0;
+    border-radius: 3px;
+    background: rgba(221, 225, 226, .12);
+  }
+  .tach span.z-mid { background: rgba(240, 177, 0, .22); }
+  .tach span.z-high { background: rgba(208, 17, 27, .34); }
+  .tach span.on.z-low { background: #E4ECEF; }
+  .tach span.on.z-mid { background: var(--amber); }
+  .tach span.on.z-high { background: #E23A2F; }
+  .tach-scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: .78rem;
+    color: var(--panel-muted);
+    font-variant-numeric: tabular-nums;
+    margin-top: -8px;
+  }
+
+  .readout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+  }
+  .rpm-display { display: flex; align-items: baseline; gap: 12px; }
+  #rpm {
+    display: inline-block;
+    min-width: 5ch;
+    font-weight: 900;
+    font-stretch: 118%;
+    font-style: italic;
+    font-size: clamp(3.1rem, 7.4vw, 5.9rem);
+    line-height: .9;
+    letter-spacing: -.01em;
+    font-variant-numeric: tabular-nums;
+    color: #F2F6F7;
+  }
+  .unit { font-size: .98rem; font-weight: 600; color: var(--panel-muted); }
+
+  .rev-btn {
+    font: 700 1.02rem/1 var(--font);
+    padding: 18px 32px;
+    border-radius: 999px;
+    border: 2px solid var(--panel-text);
+    background: transparent;
+    color: #F2F6F7;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    min-width: 11.5rem;
+    transition: background-color .12s ease, color .12s ease, border-color .12s ease;
+  }
+  .rev-btn:hover { background: rgba(221, 225, 226, .14); }
+  .rev-btn.down { background: #D0111B; border-color: #D0111B; color: #fff; }
+  .cluster-hint { font-size: .86rem; color: var(--panel-muted); max-width: 56ch; }
+
+  /* Sections */
+  .section { padding-block: clamp(42px, 7.5vh, 86px); scroll-margin-top: 24px; }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+    gap: clamp(26px, 4.5vw, 64px);
+    align-items: start;
+  }
+  .split.flip { grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr); }
+  .split > * { min-width: 0; }
+  .prose h2 { margin-bottom: 16px; }
+  .prose p { color: var(--body); }
+  .prose p + p { margin-top: 14px; }
+  .prose .year-note {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-strong);
+    color: var(--muted);
+    font-size: .95rem;
+  }
+  .prose .year-note strong { color: var(--ink); }
+
+  .scroll-x { overflow-x: auto; }
+  .scroll-x svg { display: block; width: 100%; min-width: 560px; height: auto; }
+  figure { margin: 0; }
+  figcaption { margin-top: 12px; font-size: .84rem; color: var(--muted); max-width: 56ch; }
+
+  /* Numbers band */
+  .numbers {
+    background: var(--red);
+    color: #fff;
+    margin-inline: calc(var(--pad) * -1);
+    padding: clamp(46px, 8vh, 88px) max(var(--pad), env(safe-area-inset-left)) clamp(46px, 8vh, 88px) max(var(--pad), env(safe-area-inset-right));
+    --focus: #fff;
+    scroll-margin-top: 0;
+  }
+  .numbers-head {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(16px, 4vw, 56px);
+    align-items: end;
+    margin-bottom: clamp(24px, 4vh, 40px);
+  }
+  .numbers-head p { color: rgba(255, 255, 255, .84); font-size: 1.02rem; }
+  .specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(24px, 5vw, 72px);
+  }
+  .specs > div {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .26);
+  }
+  .specs dt { font-size: .86rem; color: rgba(255, 255, 255, .84); }
+  .specs dd {
+    font-weight: 600;
+    font-size: .97rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .fine { margin-top: 18px; font-size: .84rem; color: rgba(255, 255, 255, .84); }
+
+  /* Paint */
+  .paints {
+    list-style: none;
+    margin: clamp(22px, 4vh, 34px) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(12px, 1.8vw, 22px);
+  }
+  .paints li { display: flex; flex-direction: column; min-width: 0; }
+  .chip {
+    display: block;
+    height: clamp(88px, 13vw, 150px);
+    border-radius: 16px;
+    background: var(--c);
+    border: 1px solid rgba(19, 23, 26, .22);
+    margin-bottom: 10px;
+  }
+  .paint-name { font-size: .93rem; font-weight: 600; line-height: 1.3; }
+  .paint-type { font-size: .8rem; color: var(--muted); margin-top: 2px; }
+
+  /* Footer */
+  .site-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    padding-block: 30px 44px;
+    margin-top: clamp(18px, 5vh, 56px);
+    border-top: 1px solid var(--line);
+    font-size: .85rem;
+    color: var(--muted);
+  }
+  .site-footer a { color: var(--ink); text-underline-offset: 3px; }
+  .site-footer a:hover { color: var(--red); }
+
+  @media (max-width: 960px) {
+    .hero-side { grid-template-columns: 1fr; }
+    .hero-side .hero-note { margin-top: 0; }
+    .split, .split.flip { grid-template-columns: 1fr; }
+    .split.flip .chassis-fig { order: 2; }
+    .numbers-head { grid-template-columns: 1fr; align-items: start; }
+    .specs { grid-template-columns: 1fr; }
+    .paints { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .paints { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rev-btn { width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .site-header nav a, .site-footer a, .rev-btn, .lamp, .brand-s { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header wrap">
+  <a class="brand" href="#top" aria-label="S2000 2003, back to top">
+    <span class="brand-s">S2000</span>
+    <span class="brand-year">2003</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="#engine">Engine</a>
+    <a href="#chassis">Chassis</a>
+    <a href="#numbers">Numbers</a>
+    <a href="#paint">Paint</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1" class="wrap">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-head">
+      <h1 id="hero-title">Made to be<br>revved.</h1>
+      <div class="hero-side">
+        <p class="lede">The 2003 Honda S2000: a 2.0-litre roadster with 240 horsepower, a six-speed, a Torsen limited-slip diff and a 9,000-rpm appetite. Honda set the engine behind the front axle and built the rest of the car around that idea.</p>
+        <p class="hero-note">2003 was the last year the 2.0-litre F20C came to America. The 2004 car moved to the 2.2, which brought 9&nbsp;lb-ft of torque and took 1,000&nbsp;rpm off the redline.</p>
+      </div>
+    </div>
+
+    <div class="cluster" role="group" aria-label="Interactive tachometer">
+      <div class="cluster-top">
+        <span class="cluster-label">Engine speed</span>
+        <span class="lamps" aria-hidden="true">
+          <span class="lamp vtec" id="lamp-vtec">VTEC</span>
+          <span class="lamp cut" id="lamp-cut">Fuel cut</span>
+        </span>
+      </div>
+
+      <div class="tach" id="tach" aria-hidden="true"><span class="z-low on"></span><span class="z-low on"></span><span class="z-low on"></span><span class="z-low on"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-low"></span><span class="z-mid"></span><span class="z-mid"></span><span class="z-mid"></span><span class="z-mid"></span><span class="z-mid"></span><span class="z-mid"></span><span class="z-mid"></span><span class="z-mid"></span><span class="z-mid"></span><span class="z-mid"></span><span class="z-high"></span><span class="z-high"></span><span class="z-high"></span><span class="z-high"></span><span class="z-high"></span></div>
+      <div class="tach-scale" aria-hidden="true">
+        <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+      </div>
+
+      <div class="readout">
+        <div class="rpm-display">
+          <span id="rpm" aria-hidden="true">900</span>
+          <span class="unit" aria-hidden="true">rpm</span>
+        </div>
+        <button class="rev-btn" id="rev" type="button" aria-describedby="rev-hint tach-desc">Hold to rev</button>
+      </div>
+
+      <p class="cluster-hint" id="rev-hint">Press and hold the button, or hold Space or Enter, to open the throttle. Release to settle back to idle.</p>
+      <p class="sr-only" id="tach-desc">Tachometer reading 900 rpm at idle. The redline is 9,000 rpm, VTEC engages at 6,000 rpm, and the rev limiter cuts fuel at 9,000 rpm.</p>
+      <p class="sr-only" id="rev-status" role="status"></p>
+    </div>
+  </section>
+
+  <!-- Engine -->
+  <section class="section" id="engine" aria-labelledby="engine-title">
+    <div class="split">
+      <div class="prose">
+        <h2 id="engine-title">The engine</h2>
+        <p>The F20C is a 1,997&nbsp;cc inline-four with an 87&nbsp;mm bore, an 84&nbsp;mm stroke, 11.0:1 compression and a redline at 9,000&nbsp;rpm. That works out to 120&nbsp;horsepower per litre — the highest specific output of any naturally aspirated production engine on sale at the time.</p>
+        <p>It is not a torquey engine. Below 6,000&nbsp;rpm it pulls like any good 2.0-litre four. Then the VTEC cam profile switches, the intake note hardens, and the last 3,000&nbsp;rpm become the whole point: peak power arrives at 8,300&nbsp;rpm, long after most engines have given up.</p>
+        <p class="year-note"><strong>Why 2003.</strong> It was the final model year for the 2.0-litre in America. From 2004, the S2000’s 2.2-litre F22C made 9&nbsp;lb-ft more torque but revved to 8,000&nbsp;rpm instead of 9,000.</p>
+      </div>
+
+      <figure class="chart-figure">
+        <div class="scroll-x">
+          <svg viewBox="0 0 760 360" role="img" aria-label="Power and torque curves for the F20C from 1,000 to 9,000 rpm. Power rises steadily to 240 horsepower at 8,300 rpm; torque peaks at 153 pound-feet at 7,500 rpm. A dashed line marks the VTEC switch at 6,000 rpm and a shaded band marks the 8,000 to 9,000 rpm redline zone." xmlns="http://www.w3.org/2000/svg">
+            <rect x="656.5" y="34" width="85.5" height="272" fill="#B51118" opacity=".09"/>
+            <g stroke="#13171A" stroke-opacity=".1" stroke-width="1">
+              <line x1="58" y1="243.2" x2="742" y2="243.2"/>
+              <line x1="58" y1="180.5" x2="742" y2="180.5"/>
+              <line x1="58" y1="117.7" x2="742" y2="117.7"/>
+              <line x1="58" y1="54.9" x2="742" y2="54.9"/>
+            </g>
+            <g font-family="'Archivo', sans-serif" font-size="14" fill="#4A575E" text-anchor="end">
+              <text x="48" y="311">0</text>
+              <text x="48" y="248.2">60</text>
+              <text x="48" y="185.5">120</text>
+              <text x="48" y="122.7">180</text>
+              <text x="48" y="59.9">240</text>
+            </g>
+            <text x="58" y="22" font-family="'Archivo', sans-serif" font-size="13" fill="#4A575E">hp / lb-ft</text>
+            <line x1="58" y1="306" x2="742" y2="306" stroke="#13171A" stroke-width="1.6"/>
+            <g stroke="#13171A" stroke-width="1.6">
+              <line x1="58" y1="306" x2="58" y2="313"/>
+              <line x1="143.5" y1="306" x2="143.5" y2="313"/>
+              <line x1="229" y1="306" x2="229" y2="313"/>
+              <line x1="314.5" y1="306" x2="314.5" y2="313"/>
+              <line x1="400" y1="306" x2="400" y2="313"/>
+              <line x1="485.5" y1="306" x2="485.5" y2="313"/>
+              <line x1="571" y1="306" x2="571" y2="313"/>
+              <line x1="656.5" y1="306" x2="656.5" y2="313"/>
+              <line x1="742" y1="306" x2="742" y2="313"/>
+            </g>
+            <g font-family="'Archivo', sans-serif" font-size="14" fill="#4A575E" text-anchor="middle">
+              <text x="58" y="331">1</text>
+              <text x="143.5" y="331">2</text>
+              <text x="229" y="331">3</text>
+              <text x="314.5" y="331">4</text>
+              <text x="400" y="331">5</text>
+              <text x="485.5" y="331">6</text>
+              <text x="571" y="331">7</text>
+              <text x="656.5" y="331">8</text>
+              <text x="742" y="331">9</text>
+            </g>
+            <text x="742" y="353" text-anchor="end" font-family="'Archivo', sans-serif" font-size="13" fill="#4A575E">×1000 r/min</text>
+
+            <line x1="485.5" y1="34" x2="485.5" y2="306" stroke="#9A6B00" stroke-width="1.6" stroke-dasharray="5 5"/>
+            <text x="493" y="54" font-family="'Archivo', sans-serif" font-size="14.5" fill="#13171A">VTEC switch, 6,000 rpm</text>
+
+            <path d="M58.0 286.1 C72.2 281.3, 115.0 267.0, 143.5 257.4 C172.0 247.8, 200.5 238.1, 229.0 228.3 C257.5 218.5, 286.0 208.6, 314.5 198.5 C343.0 188.4, 371.5 178.2, 400.0 167.6 C428.5 157.0, 464.1 143.5, 485.5 135.1 C506.9 126.7, 514.0 123.2, 528.2 117.0 C542.5 110.8, 556.7 104.8, 571.0 98.2 C585.3 91.6, 599.5 83.1, 613.8 77.4 C628.0 71.7, 645.1 67.5, 656.5 63.8 C667.9 60.1, 672.1 55.9, 682.1 55.0 C692.1 54.1, 706.4 56.7, 716.4 58.2 C726.4 59.7, 737.7 63.0, 742.0 64.0 L742.0 306.0 L58.0 306.0 Z" fill="#B51118" opacity=".06"/>
+            <path d="M58.0 201.4 C72.2 197.6, 115.0 183.6, 143.5 178.4 C172.0 173.2, 200.5 172.3, 229.0 170.0 C257.5 167.7, 286.0 166.4, 314.5 164.8 C343.0 163.2, 371.5 162.0, 400.0 160.6 C428.5 159.2, 464.1 157.6, 485.5 156.4 C506.9 155.2, 514.0 154.4, 528.2 153.3 C542.5 152.2, 556.7 151.3, 571.0 150.1 C585.3 148.9, 599.5 146.4, 613.8 145.9 C628.0 145.4, 645.1 146.8, 656.5 147.0 C667.9 147.2, 672.1 145.6, 682.1 147.2 C692.1 148.8, 706.4 153.5, 716.4 156.4 C726.4 159.3, 737.7 163.4, 742.0 164.8" fill="none" stroke="#1F5B85" stroke-width="3" stroke-linecap="round"/>
+            <path d="M58.0 286.1 C72.2 281.3, 115.0 267.0, 143.5 257.4 C172.0 247.8, 200.5 238.1, 229.0 228.3 C257.5 218.5, 286.0 208.6, 314.5 198.5 C343.0 188.4, 371.5 178.2, 400.0 167.6 C428.5 157.0, 464.1 143.5, 485.5 135.1 C506.9 126.7, 514.0 123.2, 528.2 117.0 C542.5 110.8, 556.7 104.8, 571.0 98.2 C585.3 91.6, 599.5 83.1, 613.8 77.4 C628.0 71.7, 645.1 67.5, 656.5 63.8 C667.9 60.1, 672.1 55.9, 682.1 55.0 C692.1 54.1, 706.4 56.7, 716.4 58.2 C726.4 59.7, 737.7 63.0, 742.0 64.0" fill="none" stroke="#B51118" stroke-width="4" stroke-linecap="round"/>
+
+            <g font-family="'Archivo', sans-serif" font-size="14.5" fill="#13171A">
+              <line x1="70" y1="60" x2="94" y2="60" stroke="#B51118" stroke-width="4" stroke-linecap="round"/>
+              <text x="104" y="65">Power, hp</text>
+              <line x1="70" y1="84" x2="94" y2="84" stroke="#1F5B85" stroke-width="3" stroke-linecap="round"/>
+              <text x="104" y="89">Torque, lb-ft</text>
+            </g>
+
+            <circle cx="682.1" cy="55" r="6.5" fill="#B51118" stroke="#DDE1E2" stroke-width="2.5"/>
+            <line x1="676" y1="30" x2="681" y2="47" stroke="#13171A" stroke-opacity=".5" stroke-width="1.4"/>
+            <text x="672" y="24" text-anchor="end" font-family="'Archivo', sans-serif" font-size="15" font-weight="700" fill="#13171A">240 hp at 8,300 rpm</text>
+
+            <circle cx="613.8" cy="145.9" r="6.5" fill="#1F5B85" stroke="#DDE1E2" stroke-width="2.5"/>
+            <line x1="607" y1="168" x2="612" y2="154" stroke="#13171A" stroke-opacity=".5" stroke-width="1.4"/>
+            <text x="602" y="182" text-anchor="end" font-family="'Archivo', sans-serif" font-size="15" font-weight="700" fill="#13171A">153 lb-ft at 7,500 rpm</text>
+          </svg>
+        </div>
+        <figcaption>Power and torque for the F20C, 1,000 to 9,000&nbsp;rpm. Curves simplified from Honda’s ratings; the shaded band is the redline zone.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Chassis -->
+  <section class="section" id="chassis" aria-labelledby="chassis-title">
+    <div class="split flip">
+      <figure class="chassis-fig">
+        <div class="scroll-x">
+          <svg viewBox="0 0 760 420" role="img" aria-label="Top-down schematic of the S2000 drivetrain: the F20C engine sits behind the front axle, the six-speed gearbox follows, a driveshaft runs to a Torsen limited-slip differential between the rear wheels, and a blue X-bone frame braces the cabin." xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#13171A" stroke-opacity=".28" stroke-width="1.6" stroke-dasharray="5 6">
+              <line x1="158" y1="42" x2="158" y2="378"/>
+              <line x1="566" y1="42" x2="566" y2="378"/>
+            </g>
+            <g fill="#13171A">
+              <rect x="120" y="50" width="76" height="36" rx="9"/>
+              <rect x="120" y="334" width="76" height="36" rx="9"/>
+              <rect x="528" y="50" width="76" height="36" rx="9"/>
+              <rect x="528" y="334" width="76" height="36" rx="9"/>
+            </g>
+            <path d="M96 96 C58 102 40 140 40 210 C40 280 58 318 96 324 L672 324 C710 318 728 280 728 210 C728 140 710 102 672 96 Z" fill="#F4F6F6" stroke="#13171A" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="352" y="122" width="72" height="68" rx="14" fill="#DDE1E2" stroke="#13171A" stroke-width="2"/>
+            <rect x="352" y="230" width="72" height="68" rx="14" fill="#DDE1E2" stroke="#13171A" stroke-width="2"/>
+            <path d="M302 110 C264 152 264 268 302 310" fill="none" stroke="#13171A" stroke-width="3" stroke-linecap="round"/>
+            <g stroke="#1F5B85" stroke-linecap="round">
+              <line x1="318" y1="120" x2="534" y2="300" stroke-width="7" opacity=".88"/>
+              <line x1="318" y1="300" x2="534" y2="120" stroke-width="7" opacity=".88"/>
+              <line x1="318" y1="116" x2="534" y2="116" stroke-width="4" opacity=".5"/>
+              <line x1="318" y1="304" x2="534" y2="304" stroke-width="4" opacity=".5"/>
+            </g>
+            <rect x="292" y="176" width="58" height="68" rx="9" fill="#13171A"/>
+            <line x1="350" y1="210" x2="548" y2="210" stroke="#13171A" stroke-width="7" stroke-linecap="round"/>
+            <rect x="196" y="150" width="96" height="120" rx="11" fill="#B51118"/>
+            <text x="244" y="216" text-anchor="middle" font-family="'Archivo', sans-serif" font-weight="800" font-size="16" fill="#fff">F20C</text>
+            <circle cx="566" cy="210" r="20" fill="#F0B100" stroke="#13171A" stroke-width="3"/>
+            <circle cx="566" cy="210" r="7" fill="#13171A"/>
+
+            <g font-family="'Archivo', sans-serif" font-size="15" fill="#13171A">
+              <text x="36" y="26" font-weight="600">F20C, behind the front axle</text>
+              <line x1="234" y1="34" x2="242" y2="144" stroke="#13171A" stroke-opacity=".5" stroke-width="1.4"/>
+              <text x="470" y="26" text-anchor="middle" font-weight="600">X-bone frame under the cabin</text>
+              <line x1="470" y1="36" x2="470" y2="242" stroke="#13171A" stroke-opacity=".5" stroke-width="1.4"/>
+              <text x="321" y="404" text-anchor="middle" font-weight="600">Six-speed close-ratio manual</text>
+              <line x1="321" y1="386" x2="321" y2="248" stroke="#13171A" stroke-opacity=".5" stroke-width="1.4"/>
+              <text x="724" y="404" text-anchor="end" font-weight="600">Torsen LSD, rear axle</text>
+              <line x1="650" y1="386" x2="583" y2="229" stroke="#13171A" stroke-opacity=".5" stroke-width="1.4"/>
+            </g>
+          </svg>
+        </div>
+        <figcaption>Drivetrain layout from above. Wheelbase dashed; the red block is the engine, the amber disc the limited-slip differential.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h2 id="chassis-title">The chassis</h2>
+        <p>Under the skin sits a high X-bone frame: a steel skeleton with a cross-braced X tying the sills to the floor and the rear bulkhead, wrapped in a roadster body with an aluminium hood. Suspension is double wishbones at all four corners, and the steering is electric — still unusual for a 2003 performance car.</p>
+        <p>Because the F20C sits wholly behind the front axle line, the gearbox is short and a driveshaft runs back to a Torsen limited-slip differential between the rear wheels. Honda balanced the car 50:50 front to rear and quoted a curb weight of 2,811&nbsp;lb.</p>
+        <p>There is no traction control and no stability control. ABS is the only electronic safety net, which is either the car’s best feature or its most demanding one, depending on the road.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Numbers -->
+  <section class="numbers" id="numbers" aria-labelledby="numbers-title">
+    <div class="wrap">
+      <div class="numbers-head">
+        <h2 id="numbers-title">By the numbers</h2>
+        <p>US-market 2003 S2000. Factory ratings unless noted; road-test results vary by publication and conditions.</p>
+      </div>
+      <dl class="specs">
+        <div><dt>Engine</dt><dd>1,997 cc inline-4, DOHC VTEC (F20C)</dd></div>
+        <div><dt>Bore × stroke</dt><dd>87.0 × 84.0 mm</dd></div>
+        <div><dt>Compression</dt><dd>11.0:1</dd></div>
+        <div><dt>Power</dt><dd>240 hp at 8,300 rpm</dd></div>
+        <div><dt>Torque</dt><dd>153 lb-ft at 7,500 rpm</dd></div>
+        <div><dt>Redline</dt><dd>9,000 rpm</dd></div>
+        <div><dt>Transmission</dt><dd>6-speed manual, close ratios</dd></div>
+        <div><dt>Differential</dt><dd>Torsen limited-slip</dd></div>
+        <div><dt>Drive</dt><dd>Front-mid engine, rear-wheel drive</dd></div>
+        <div><dt>Suspension</dt><dd>Double wishbones front and rear</dd></div>
+        <div><dt>Steering</dt><dd>Electric power assist</dd></div>
+        <div><dt>Brakes</dt><dd>Ventilated discs, ABS</dd></div>
+        <div><dt>Tyres</dt><dd>205/55 R16 front, 225/50 R16 rear</dd></div>
+        <div><dt>Curb weight</dt><dd>2,811 lb</dd></div>
+        <div><dt>Weight split</dt><dd>50:50 front to rear</dd></div>
+        <div><dt>Stability aids</dt><dd>ABS only; no traction or stability control</dd></div>
+        <div><dt>0–60 mph</dt><dd>About 5.5 seconds, period tests</dd></div>
+        <div><dt>Top speed</dt><dd>150 mph</dd></div>
+        <div><dt>Price when new</dt><dd>About $32,600, plus $460 destination</dd></div>
+        <div><dt>Model years</dt><dd>2000–2003 in the US (2.0-litre)</dd></div>
+      </dl>
+      <p class="fine">Figures: Honda US-market 2003 ratings; acceleration and top speed from contemporary road tests.</p>
+    </div>
+  </section>
+
+  <!-- Paint -->
+  <section class="section" id="paint" aria-labelledby="paint-title">
+    <div class="prose">
+      <h2 id="paint-title">Paint codes</h2>
+      <p>Six of the seven colours on the 2003 order sheet; the seventh was Sebring Silver Metallic. Silverstone Metallic and Grand Prix White rejoined the list that year, with white now paired to a tan interior.</p>
+    </div>
+    <ul class="paints">
+      <li><span class="chip" style="--c: #B4BABC"></span><span class="paint-name">Silverstone Metallic</span><span class="paint-type">Metallic</span></li>
+      <li><span class="chip" style="--c: #E3BC1B"></span><span class="paint-name">Spa Yellow Pearl</span><span class="paint-type">Pearl</span></li>
+      <li><span class="chip" style="--c: #2B5E82"></span><span class="paint-name">Suzuka Blue Metallic</span><span class="paint-type">Metallic</span></li>
+      <li><span class="chip" style="--c: #B4151B"></span><span class="paint-name">New Formula Red</span><span class="paint-type">Solid</span></li>
+      <li><span class="chip" style="--c: #F3F3EE"></span><span class="paint-name">Grand Prix White</span><span class="paint-type">Solid</span></li>
+      <li><span class="chip" style="--c: #15181B"></span><span class="paint-name">Berlina Black</span><span class="paint-type">Solid</span></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer wrap">
+  <p>Honda S2000 (2003), a frontend practice site. Unofficial, not affiliated with Honda.</p>
+  <p><a href="#top">Back to top</a></p>
+</footer>
+
+<script>
+(() => {
+  const tach = document.getElementById('tach');
+  const btn = document.getElementById('rev');
+  if (!tach || !btn) return;
+
+  const segs = Array.from(tach.children);
+  const rpmEl = document.getElementById('rpm');
+  const lampVtec = document.getElementById('lamp-vtec');
+  const lampCut = document.getElementById('lamp-cut');
+  const statusEl = document.getElementById('rev-status');
+  const nf = new Intl.NumberFormat('en-US');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const IDLE = 900;
+  const LIMIT = 9000;
+  const VTEC = 6000;
+  const CUT_LAMP = 8850;
+
+  let rpm = IDLE;
+  let mode = 'idle';
+  let raf = 0;
+  let last = 0;
+  let bootT = 0;
+  let ready = false;
+  let lastShown = -1;
+  let lastLit = -1;
+  let lastVtec = null;
+  let lastCut = null;
+  let announcedVtec = false;
+  let announcedCut = false;
+
+  function paint() {
+    const shown = Math.round(rpm / 10) * 10;
+    if (shown !== lastShown) {
+      lastShown = shown;
+      rpmEl.textContent = nf.format(shown);
+    }
+    const lit = Math.min(segs.length, Math.floor(rpm / 200));
+    if (lit !== lastLit) {
+      lastLit = lit;
+      for (let i = 0; i < segs.length; i++) segs[i].classList.toggle('on', i < lit);
+    }
+    const vtecOn = rpm >= VTEC;
+    if (vtecOn !== lastVtec) {
+      lastVtec = vtecOn;
+      lampVtec.classList.toggle('on', vtecOn);
+    }
+    const cutOn = (mode === 'hold' || mode === 'boot') && rpm >= CUT_LAMP;
+    if (cutOn !== lastCut) {
+      lastCut = cutOn;
+      lampCut.classList.toggle('on', cutOn);
+    }
+  }
+
+  function tick(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+    last = now;
+
+    if (mode === 'boot') {
+      bootT += dt;
+      if (bootT < 1.15) {
+        const k = bootT / 1.15;
+        rpm = IDLE + (LIMIT - IDLE) * (1 - Math.pow(1 - k, 3));
+      } else if (bootT < 2.2) {
+        const k = (bootT - 1.15) / 1.05;
+        const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        rpm = LIMIT - (LIMIT - IDLE) * e;
+      } else {
+        rpm = IDLE;
+        mode = 'idle';
+        ready = true;
+        paint();
+        raf = 0;
+        return;
+      }
+    } else if (mode === 'hold') {
+      const rate = 9000 + (rpm / LIMIT) * 6000;
+      rpm += rate * dt;
+      if (rpm >= VTEC && !announcedVtec) {
+        announcedVtec = true;
+        statusEl.textContent = 'VTEC engaged, past 6,000 rpm.';
+      }
+      if (rpm >= LIMIT) {
+        if (!announcedCut) {
+          announcedCut = true;
+          statusEl.textContent = 'Fuel cut at 9,000 rpm.';
+        }
+        rpm = LIMIT - 110 * (0.5 + 0.5 * Math.sin(now / 30));
+      }
+    } else if (mode === 'release') {
+      rpm -= (rpm - IDLE) * 8.5 * dt;
+      if (rpm <= IDLE + 12) {
+        rpm = IDLE;
+        mode = 'idle';
+        paint();
+        statusEl.textContent = 'Idle at 900 rpm.';
+        raf = 0;
+        return;
+      }
+    } else {
+      raf = 0;
+      return;
+    }
+
+    paint();
+    raf = requestAnimationFrame(tick);
+  }
+
+  function startHold() {
+    if (mode === 'hold') return;
+    mode = 'hold';
+    announcedVtec = false;
+    announcedCut = false;
+    btn.classList.add('down');
+    btn.textContent = 'Revving…';
+    last = performance.now();
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+
+  function endHold() {
+    if (mode !== 'hold') return;
+    mode = 'release';
+    btn.classList.remove('down');
+    btn.textContent = 'Hold to rev';
+    last = performance.now();
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+
+  btn.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    startHold();
+  });
+  window.addEventListener('pointerup', endHold);
+  window.addEventListener('pointercancel', endHold);
+  btn.addEventListener('keydown', (event) => {
+    if (event.key === ' ' || event.key === 'Enter') {
+      event.preventDefault();
+      if (!event.repeat) startHold();
+    }
+  });
+  btn.addEventListener('keyup', (event) => {
+    if (event.key === ' ' || event.key === 'Enter') {
+      event.preventDefault();
+      endHold();
+    }
+  });
+  btn.addEventListener('blur', endHold);
+  window.addEventListener('blur', endHold);
+  btn.addEventListener('contextmenu', (event) => event.preventDefault());
+
+  if (reduce.matches) {
+    ready = true;
+    paint();
+  } else {
+    mode = 'boot';
+    bootT = 0;
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>
